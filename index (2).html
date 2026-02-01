@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alimentazione di Guerra | Il Miracolo Alimentare del '900</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Text:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vintage-cream: #f4f1e8;
+            --dark-ink: #2a2118;
+            --military-green: #4a5d4f;
+            --rust-orange: #c85a3f;
+            --sepia-brown: #8b7355;
+            --aged-paper: #e8dcc4;
+            --accent-gold: #d4a574;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, var(--vintage-cream) 0%, var(--aged-paper) 100%);
+            color: var(--dark-ink);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.03) 2px, rgba(0,0,0,.03) 4px);
+            pointer-events: none;
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.05"/></svg>');
+            pointer-events: none;
+            opacity: 0.6;
+            z-index: 2;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            padding: 60px 0 40px;
+            border-bottom: 3px solid var(--dark-ink);
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--rust-orange);
+        }
+
+        .header-stamp {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--rust-orange);
+            border-radius: 50%;
+            transform: rotate(-15deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--rust-orange);
+            opacity: 0;
+            animation: stampAppear 0.5s ease-out 0.8s forwards;
+        }
+
+        .header-stamp span {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .eyebrow {
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--military-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 82px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--dark-ink);
+            margin-bottom: 25px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: clamp(22px, 3vw, 34px);
+            font-weight: 400;
+            color: var(--sepia-brown);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 30px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            color: var(--military-green);
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-meta span::before {
+            content: '■';
+            color: var(--rust-orange);
+        }
+
+        .intro-section {
+            margin-bottom: 100px;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--dark-ink);
+            padding: 50px;
+            position: relative;
+            box-shadow: 12px 12px 0 rgba(42, 33, 24, 0.1);
+            margin-bottom: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .intro-card:hover {
+            transform: translateX(5px) translateY(-5px);
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid var(--sepia-brown);
+            pointer-events: none;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 700;
+            color: var(--military-green);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: var(--rust-orange);
+        }
+
+        .intro-text {
+            font-size: 20px;
+            line-height: 1.9;
+            color: var(--dark-ink);
+            margin-bottom: 20px;
+        }
+
+        .intro-text strong {
+            color: var(--rust-orange);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--military-green), var(--sepia-brown));
+            color: var(--vintage-cream);
+            padding: 35px;
+            margin: 40px 0;
+            border-left: 6px solid var(--rust-orange);
+            font-size: 23px;
+            font-style: italic;
+            line-height: 1.8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 150px;
+            font-family: 'Playfair Display', serif;
+            color: rgba(255, 255, 255, 0.1);
+            line-height: 1;
+        }
+
+        .timeline-accent {
+            position: relative;
+            padding-left: 40px;
+            margin: 60px 0;
+        }
+
+        .timeline-accent::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--rust-orange), var(--military-green));
+        }
+
+        .timeline-accent::after {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--rust-orange);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--vintage-cream);
+        }
+
+        .historical-section {
+            margin-bottom: 80px;
+        }
+
+        .historical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .historical-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 2px solid var(--sepia-brown);
+            padding: 30px;
+            position: relative;
+        }
+
+        .historical-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--military-green);
+            margin-bottom: 15px;
+        }
+
+        .historical-card p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .team-section {
+            margin-bottom: 100px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--dark-ink);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 16px 16px 0 rgba(200, 90, 63, 0.2);
+            border-color: var(--rust-orange);
+        }
+
+        /* Disabilita hover su dispositivi touch */
+        @media (hover: none) {
+            .team-member:hover {
+                transform: none;
+                box-shadow: none;
+                border-color: var(--dark-ink);
+            }
+        }
+
+        .member-header {
+            background: var(--military-green);
+            color: var(--vintage-cream);
+            padding: 25px;
+            border-bottom: 3px solid var(--rust-orange);
+        }
+
+        .member-number {
+            font-family: 'Courier Prime', monospace;
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .member-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .member-role {
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .member-content {
+            padding: 35px;
+        }
+
+        .member-label {
+            font-family: 'Courier Prime', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--military-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .member-text {
+            font-size: 19px;
+            line-height: 1.9;
+            color: var(--dark-ink);
+        }
+
+        .member-text p {
+            margin-bottom: 18px;
+        }
+
+        .member-text em {
+            color: var(--rust-orange);
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 50px 0;
+            border-top: 3px solid var(--dark-ink);
+            text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--rust-orange);
+        }
+
+        .footer-text {
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            color: var(--military-green);
+            letter-spacing: 1px;
+        }
+
+        .footer-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--sepia-brown);
+            margin: 20px 0;
+            opacity: 0.3;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--rust-orange);
+        }
+
+        .corner-ornament.top-left {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .corner-ornament.bottom-right {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            header {
+                padding: 40px 0 30px;
+            }
+
+            .header-stamp {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin: 20px auto;
+            }
+
+            .intro-card {
+                padding: 30px 20px;
+            }
+
+            .historical-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-box {
+                padding: 25px;
+                font-size: 18px;
+            }
+
+            /* Fix per i membri del team su mobile */
+            .team-member {
+                overflow: visible;
+            }
+
+            .member-header {
+                padding: 20px;
+            }
+
+            .member-name {
+                font-size: 24px;
+            }
+
+            .member-content {
+                padding: 25px 20px;
+            }
+
+            .member-text {
+                font-size: 17px;
+                line-height: 1.8;
+            }
+
+            .member-text p {
+                margin-bottom: 16px;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes stampAppear {
+            from {
+                opacity: 0;
+                transform: rotate(-15deg) scale(0.8);
+            }
+            to {
+                opacity: 0.8;
+                transform: rotate(-15deg) scale(1);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .data-box {
+            background: var(--aged-paper);
+            border: 2px dashed var(--sepia-brown);
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier Prime', monospace;
+            font-size: 16px;
+        }
+
+        .data-box strong {
+            color: var(--rust-orange);
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-stamp">
+                <span>PROGETTO</span>
+                <span style="font-size: 24px; margin: 5px 0;">★</span>
+                <span>STORICO</span>
+            </div>
+            <div class="eyebrow">Ricerca Storico-Alimentare • Novecento</div>
+            <h1>Alimentazione di Guerra</h1>
+            <div class="subtitle">Il "Miracolo" Alimentare dell'Occidente nel Secolo Breve</div>
+            <div class="header-meta">
+                <span>Progetto di Gruppo</span>
+                <span>Anno Scolastico 2025-2026</span>
+                <span>4 Prospettive Critiche</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="intro-section">
+                <div class="intro-card">
+                    <div class="corner-ornament top-left"></div>
+                    <div class="corner-ornament bottom-right"></div>
+                    
+                    <h2 class="section-title">Dal Razionamento all'Abbondanza</h2>
+                    
+                    <p class="intro-text">
+                        Il Novecento è stato il secolo dei <strong>contrasti alimentari più estremi</strong> nella storia umana. 
+                        Da un lato, le due guerre mondiali hanno imposto privazioni devastanti, razionamenti ferrei e carestie 
+                        che hanno segnato intere generazioni. Dall'altro, lo stesso secolo ha visto una rivoluzione senza precedenti 
+                        nella produzione, conservazione e distribuzione del cibo, trasformando l'Occidente da società affamata 
+                        a società dell'abbondanza.
+                    </p>
+
+                    <div class="timeline-accent">
+                        <p class="intro-text">
+                            Durante la <strong>Prima Guerra Mondiale (1914-1918)</strong>, l'Italia dovette affrontare il problema 
+                            dell'approvvigionamento di milioni di soldati al fronte e della popolazione civile. Le <em>tessere annonarie</em>, 
+                            il razionamento del pane, la sostituzione della manodopera maschile nelle campagne con il lavoro femminile, 
+                            e l'introduzione di nuovi alimenti conservati segnarono profondamente le abitudini alimentari italiane.
+                        </p>
+                    </div>
+
+                    <div class="data-box">
+                        <strong>DATI STORICI:</strong> La razione giornaliera dei soldati italiani era di circa 4.082 calorie nel 1915, 
+                        ridotta drasticamente nel 1916. Furono macellati 2.709.765 bovini e 89.269 suini durante il conflitto.
+                    </div>
+
+                    <p class="intro-text">
+                        La guerra introdusse <strong>innovazioni alimentari forzate</strong>: le scatolette di carne e pesce, 
+                        il concentrato di pomodoro, il latte in polvere, le gallette. Prodotti nati dalla necessità bellica 
+                        che, paradossalmente, divennero parte integrante della dieta italiana del dopoguerra, contribuendo 
+                        all'unificazione culinaria di un paese ancora profondamente diviso tra Nord e Sud.
+                    </p>
+
+                    <div class="highlight-box">
+                        La Seconda Guerra Mondiale portò fame vera, quella che la Prima aveva solo sfiorato. Il "pane nero", 
+                        il mercato nero, le requisizioni tedesche, i razionamenti sempre più stringenti: sono memorie 
+                        indelebili di chi ha vissuto quegli anni bui.
+                    </div>
+                </div>
+
+                <div class="intro-card">
+                    <h2 class="section-title">Il Miracolo Economico e la Rivoluzione Alimentare</h2>
+                    
+                    <p class="intro-text">
+                        Gli <strong>anni '50 e '60</strong> segnarono una trasformazione epocale. Il Piano Marshall (1947-1951), 
+                        la nascita della Comunità Economica Europea (1958), e soprattutto il boom economico italiano trasformarono 
+                        radicalmente il rapporto degli italiani con il cibo. Il PIL italiano aumentò in media del 5,9% annuo 
+                        tra il 1951 e il 1963, con un picco dell'8,3% nel 1961.
+                    </p>
+
+                    <div class="data-box">
+                        <strong>CONSUMI ALIMENTARI:</strong> La spesa per l'alimentazione passò dal 45-50% del reddito familiare 
+                        nell'immediato dopoguerra al 35% nei primi anni '70, fino al 20% all'inizio del nuovo secolo.
+                    </div>
+
+                    <p class="intro-text">
+                        La <strong>Rivoluzione Verde</strong> (1940-1970), guidata dallo scienziato Norman Borlaug (Premio Nobel 
+                        per la Pace 1970), introdusse varietà vegetali geneticamente selezionate, fertilizzanti chimici, pesticidi 
+                        e nuove tecnologie agricole. La produzione agricola mondiale raddoppiò, scongiurando le carestie previste 
+                        da Malthus e permettendo di sfamare una popolazione in crescita esponenziale.
+                    </p>
+
+                    <p class="intro-text">
+                        Il frigorifero divenne il <strong>simbolo del miracolo alimentare</strong>: la sua produzione in Italia 
+                        passò da 370.000 unità nel 1951 a 3.200.000 nel 1967. Le aziende italiane conquistarono il mercato mondiale, 
+                        subito dopo USA e Giappone. Il cibo poteva finalmente essere conservato, la catena del freddo rivoluzionò 
+                        la distribuzione, e gli sprechi si ridussero drasticamente.
+                    </p>
+                </div>
+            </section>
+
+            <section class="historical-section reveal">
+                <h2 class="section-title">Le Trasformazioni del Secolo</h2>
+                
+                <div class="historical-grid">
+                    <div class="historical-card">
+                        <h3>1914-1918: La Grande Guerra</h3>
+                        <p>
+                            Introduzione delle cucine da campo, marmitte termiche, scatolame industriale. 
+                            Le donne entrarono nelle fabbriche e nei campi. Nascita dei "parchi buoi" mobili 
+                            per la macellazione al fronte. Unificazione culinaria tra Nord e Sud Italia.
+                        </p>
+                    </div>
+
+                    <div class="historical-card">
+                        <h3>1939-1945: Seconda Guerra Mondiale</h3>
+                        <p>
+                            Razionamento ferrocemente applicato, mercato nero diffuso, fame generalizzata. 
+                            Politiche autarchiche fasciste, slogan contro gli sprechi. Il "pane nero" 
+                            divenne simbolo di privazione per intere generazioni.
+                        </p>
+                    </div>
+
+                    <div class="historical-card">
+                        <h3>1945-1960: Ricostruzione</h3>
+                        <p>
+                            Piano Marshall, aiuti alimentari internazionali, opere caritative (POA - Pontificia 
+                            Opera di Assistenza). Lenta ripresa: nel 1950 si tornò a una dieta di 2000 calorie 
+                            giornaliere. Nascita dell'industria alimentare moderna.
+                        </p>
+                    </div>
+
+                    <div class="historical-card">
+                        <h3>1958-1963: Il Boom</h3>
+                        <p>
+                            Miracolo economico, esplosione dei consumi, elettrodomestici di massa. 
+                            La dieta italiana si arricchì: più carne (proteine animali), fine della fame. 
+                            Il frigorifero portò il cibo fresco nelle case. Nascita della società dell'abbondanza.
+                        </p>
+                    </div>
+
+                    <div class="historical-card">
+                        <h3>1960-1970: Rivoluzione Verde</h3>
+                        <p>
+                            Varietà ad alto rendimento, fertilizzanti chimici, pesticidi, meccanizzazione agricola. 
+                            La produzione mondiale di cereali raddoppiò. Italia: da paese agricolo a potenza 
+                            industriale. Esodo rurale verso le città.
+                        </p>
+                    </div>
+
+                    <div class="historical-card">
+                        <h3>1970-2000: Società dei Consumi</h3>
+                        <p>
+                            Globalizzazione alimentare, supermercati, catene distributive. 
+                            Nascita dell'industria del fast food. Paradosso: abbondanza ma perdita di biodiversità. 
+                            Primi allarmi su obesità e malattie legate all'alimentazione industriale.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="team-section reveal">
+                <h2 class="section-title">Quattro Voci, Quattro Prospettive Critiche</h2>
+                <p class="intro-text" style="margin-top: 20px; margin-bottom: 10px;">
+                    Ogni componente del gruppo ha approfondito un aspetto diverso di questa trasformazione epocale, 
+                    offrendo una riflessione critica e personale sul rapporto tra guerra, tecnologia e alimentazione.
+                </p>
+
+                <div class="team-grid">
+                    <!-- Membro 1 -->
+                    <article class="team-member">
+                        <div class="member-header">
+                            <div class="member-number">RICERCATORE № 01</div>
+                            <h3 class="member-name">Francesco Cipolla</h3>
+                            <div class="member-role">Prospettiva Sociale e di Genere</div>
+                        </div>
+                        <div class="member-content">
+                            <div class="member-label">› Riflessione Personale</div>
+                            <div class="member-text">
+                                <p>
+                                    Studiando l'alimentazione durante le guerre mondiali, mi ha colpito profondamente il 
+                                    <em>ruolo invisibile delle donne</em>. Mentre gli uomini combattevano al fronte, 
+                                    furono le donne a mandare avanti l'agricoltura, a lavorare nelle fabbriche alimentari, 
+                                    a gestire i razionamenti familiari con creatività disperata. Le "portatrici" alpine 
+                                    che portavano il rancio ai soldati, le contadine che trebbiavano il grano con biciclette 
+                                    modificate per sfuggire ai controlli, le madri che inventavano ricette con quasi nulla.
+                                </p>
+                                <p>
+                                    Questo <strong>sacrificio femminile</strong> ha cambiato per sempre la società italiana. 
+                                    Per la prima volta, milioni di donne uscirono dalle case, acquisirono competenze tecniche, 
+                                    gestirono responsabilità che prima erano "maschili". La guerra le aveva costrette a diventare 
+                                    indipendenti. Nel dopoguerra, molte tornarono ai ruoli tradizionali, ma il seme dell'emancipazione 
+                                    era stato piantato. Non è un caso che il voto alle donne arrivi nel 1946, subito dopo la guerra.
+                                </p>
+                                <p>
+                                    Tuttavia, il miracolo economico portò nuove contraddizioni. Sì, il frigorifero liberò le donne 
+                                    da ore di spesa quotidiana al mercato. Ma la pubblicità degli anni '60 le riportò in cucina, 
+                                    questa volta come consumatrici di elettrodomestici, non come protagoniste del cambiamento sociale. 
+                                    <em>Il "miracolo" fu economico, ma non di genere.</em>
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Membro 2 -->
+                    <article class="team-member">
+                        <div class="member-header">
+                            <div class="member-number">RICERCATRICE № 02</div>
+                            <h3 class="member-name">Maria Spagnuolo</h3>
+                            <div class="member-role">Prospettiva Tecnologica e Scientifica</div>
+                        </div>
+                        <div class="member-content">
+                            <div class="member-label">› Riflessione Personale</div>
+                            <div class="member-text">
+                                <p>
+                                    La guerra accelerò in modo impressionante <strong>l'innovazione tecnologica alimentare</strong>. 
+                                    Le scatolette di carne, nate per nutrire eserciti in movimento, divennero prodotti di massa. 
+                                    La liofilizzazione, sviluppata per conservare il sangue dei soldati, fu applicata al caffè 
+                                    e al cibo. Il concentrato di pomodoro, creato per ridurre peso e volume nei trasporti militari, 
+                                    rivoluzionò la cucina italiana. Persino il forno a microonde deriva da tecnologie radar belliche.
+                                </p>
+                                <p>
+                                    La <em>Rivoluzione Verde</em> è forse l'eredità più ambigua del Novecento bellico. 
+                                    Norman Borlaug salvò letteralmente miliardi di persone dalla fame creando grano nano ad alta resa. 
+                                    Ma a quale prezzo? L'agricoltura divenne dipendente da fertilizzanti chimici (derivati dal petrolio), 
+                                    pesticidi tossici, e monoculture che hanno distrutto la biodiversità. Le 10.000 varietà di riso 
+                                    coltivate in India si ridussero a poche decine. Il suolo si impoverì. Le falde acquifere si esaurirono.
+                                </p>
+                                <p>
+                                    Oggi mangiamo cibi che i nostri bisnonni non riconoscerebbero: prodotti ultra-processati, 
+                                    geneticamente modificati, conservati con additivi chimici. Abbiamo sconfitto la fame quantitativa 
+                                    ma creato <strong>malnutrizione qualitativa</strong>: obesità, diabete, malattie cardiovascolari. 
+                                    Il paradosso è che spendiamo 7,3 calorie di energia per produrre 1 caloria di cibo. 
+                                    Un sistema insostenibile che richiede una nuova rivoluzione verde, questa volta davvero "verde".
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Membro 3 -->
+                    <article class="team-member">
+                        <div class="member-header">
+                            <div class="member-number">RICERCATRICE № 03</div>
+                            <h3 class="member-name">Michelle Bizzarro</h3>
+                            <div class="member-role">Prospettiva Economica e Politica</div>
+                        </div>
+                        <div class="member-content">
+                            <div class="member-label">› Riflessione Personale</div>
+                            <div class="member-text">
+                                <p>
+                                    Il vero "miracolo" del Novecento fu politico ed economico più che tecnologico. 
+                                    <strong>Il Piano Marshall</strong> (1947-1951) non fu generosità americana ma strategia geopolitica: 
+                                    ricostruire l'Europa per contrastare il comunismo. L'Italia ricevette 1,2 miliardi di dollari 
+                                    (oltre 12 miliardi di oggi), investiti in agricoltura, infrastrutture, industria alimentare. 
+                                    Senza quell'intervento, la fame del dopoguerra avrebbe probabilmente portato l'Italia nel blocco sovietico.
+                                </p>
+                                <p>
+                                    La nascita della <em>Comunità Economica Europea</em> nel 1958 trasformò completamente 
+                                    il sistema agroalimentare. La Politica Agricola Comune (PAC) garantì prezzi minimi ai produttori, 
+                                    sovvenzionò l'agricoltura intensiva, incentivò l'esportazione. Risultato: surplus produttivi enormi 
+                                    ("montagne di burro", "laghi di latte") ma anche dipendenza cronica dai sussidi statali e 
+                                    abbandono dell'agricoltura tradizionale.
+                                </p>
+                                <p>
+                                    Il boom economico italiano fu costruito sul <strong>basso costo del lavoro</strong>: 
+                                    disoccupazione alta, sindacati deboli, salari bassi. L'esodo rurale svuotò il Sud per riempire 
+                                    le fabbriche del triangolo industriale. Sei milioni di italiani emigrarono internamente tra 1955-1971. 
+                                    L'agricoltura perse il 42% della forza lavoro. Le campagne si spopolarono. Oggi paghiamo ancora 
+                                    quel prezzo: <em>divario Nord-Sud, abbandono delle aree interne, perdita di saperi contadini millenari.</em>
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Membro 4 -->
+                    <article class="team-member">
+                        <div class="member-header">
+                            <div class="member-number">RICERCATRICE № 04</div>
+                            <h3 class="member-name">Marinella Troiano</h3>
+                            <div class="member-role">Prospettiva Culturale e Antropologica</div>
+                        </div>
+                        <div class="member-content">
+                            <div class="member-label">› Riflessione Personale</div>
+                            <div class="member-text">
+                                <p>
+                                    Ciò che mi affascina di più è <strong>la memoria collettiva della fame</strong>. 
+                                    I miei nonni, nati negli anni '30, non buttano mai via il cibo. Mai. Conservano il pane raffermo, 
+                                    riutilizzano gli avanzi, mangiano tutto fino all'ultima briciola. Non è avarizia, è trauma generazionale. 
+                                    Chi ha vissuto la guerra ha conosciuto la fame vera, quella che fa male allo stomaco, che toglie dignità, 
+                                    che umilia. Per loro il cibo non è mai "solo cibo": è sopravvivenza, è memoria, è rispetto.
+                                </p>
+                                <p>
+                                    Il <em>miracolo alimentare</em> ha cancellato culturalmente la fame in una sola generazione. 
+                                    I miei genitori, nati negli anni '60, sono cresciuti nell'abbondanza. Frigoriferi pieni, supermercati, 
+                                    spreco normalizzato. La mia generazione ha un rapporto completamente diverso col cibo: lo scegliamo 
+                                    per gusto, etica, immagine sociale. Vegani, bio, km zero, slow food. Possiamo permetterci di filosofeggiare 
+                                    sul cibo perché non abbiamo mai avuto fame. Un privilegio storico incredibile.
+                                </p>
+                                <p>
+                                    Ma questo privilegio ha un costo nascosto. Abbiamo perso la <strong>cultura alimentare tradizionale</strong>: 
+                                    ricette regionali dimenticate, varietà di semi estinte, saperi contadini scomparsi. 
+                                    Prima della guerra l'Italia aveva migliaia di varietà locali di grano, mais, pomodori, fagioli. 
+                                    Oggi coltiviamo poche varietà industriali, tutte uguali, progettate per la grande distribuzione. 
+                                    Abbiamo vinto la battaglia contro la fame ma <em>stiamo perdendo quella contro l'omologazione culturale.</em> 
+                                    Il vero miracolo sarebbe recuperare biodiversità e tradizione senza tornare alla povertà.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="intro-section reveal">
+                <div class="intro-card">
+                    <h2 class="section-title">Conclusioni: Un Secolo di Contraddizioni</h2>
+                    
+                    <p class="intro-text">
+                        Il Novecento ci ha lasciato un'eredità <strong>profondamente contraddittoria</strong>. 
+                        Da un lato, ha sconfitto la fame cronica che aveva afflitto l'umanità per millenni. 
+                        La popolazione mondiale è passata da 1,6 miliardi (1900) a 6 miliardi (2000), eppure 
+                        la percentuale di persone denutrite è diminuita drasticamente. Un successo storico senza precedenti.
+                    </p>
+
+                    <p class="intro-text">
+                        Dall'altro lato, questo "miracolo" ha creato nuovi problemi: <em>obesità epidemiche, 
+                        degradazione ambientale, perdita di biodiversità, dipendenza da combustibili fossili, 
+                        disuguaglianze nella distribuzione del cibo</em>. Produciamo abbastanza cibo per 10 miliardi 
+                        di persone, ma 800 milioni soffrono ancora la fame mentre sprechiamo un terzo di ciò che produciamo.
+                    </p>
+
+                    <div class="highlight-box">
+                        La vera sfida del XXI secolo non è produrre più cibo, ma produrlo meglio: in modo sostenibile, 
+                        equo, salutare. Serve una "terza rivoluzione verde" che coniughi innovazione tecnologica, 
+                        rispetto ambientale e giustizia sociale. La storia del '900 ci insegna che è possibile: 
+                        abbiamo trasformato il mondo una volta, possiamo farlo ancora.
+                    </div>
+
+                    <p class="intro-text">
+                        Le guerre ci hanno mostrato il peggio dell'umanità ma hanno anche accelerato cambiamenti 
+                        che altrimenti avrebbero richiesto secoli. <strong>La memoria di quel passato</strong> - 
+                        della fame, del razionamento, della fatica - deve guidarci verso un futuro dove nessuno 
+                        debba più sperimentare la privazione estrema, ma dove anche l'abbondanza non diventi spreco 
+                        e distruzione. È questa la vera lezione del "miracolo alimentare" del Novecento.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-text">Un Viaggio nella Storia Alimentare del Secolo Breve</div>
+            <div class="footer-year">1900 — 2000</div>
+            <div class="footer-text">Dalla Fame all'Abbondanza • Dal Razionamento al Miracolo</div>
+        </footer>
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
